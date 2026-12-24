@@ -119,7 +119,7 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
     <section class="panel">
       <div class="panel-head">
         <h2 class="panel-title">🎄 Pequeños mensajes</h2>
-        <span class="panel-note">Toca un cuadro para escribir</span>
+        <span class="panel-note">.......</span>
       </div>
       <div class="messages" id="messages">
         <div class="message" contenteditable="true" data-key="msg1" data-placeholder="Un mensajito bonito..."></div>
@@ -176,11 +176,18 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
   <div class="letter-card">
     <button class="close-x" onclick="cerrarCarta()" aria-label="Cerrar carta">×</button>
     <h2 id="letterTitle">💌 Una carta para ti</h2>
-    <p style="line-height:1.5">Escribe aquí tus palabras especiales. Puedes guardar el texto en este navegador.</p>
-    <textarea id="letterText" placeholder="Mi querida Pollito...&#10;&#10;Quiero decirte que..."></textarea>
+    <p style="line-height:1.5">Una pequeña carta para ti.</p>
+    <textarea id="letterText">Mi querida Pollito:
+
+En esta Navidad quiero decirte lo especial que eres para mí.
+Gracias por cada momento, cada risa y cada recuerdo que hemos compartido.
+
+Deseo que tengas una Navidad muy bonita y que sigamos sumando recuerdos juntos.
+
+Con mucho cariño,
+Jhonny</textarea>
     <div class="modal-actions">
       <button class="btn btn-glass" style="background:#ead7b7;color:#533b2a" onclick="cerrarCarta()">Cerrar</button>
-      <button class="btn btn-gold" onclick="guardarCarta()">Guardar carta</button>
     </div>
   </div>
 </div>
@@ -192,7 +199,7 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
     <div class="surprise-ribbon">🎀</div>
     <h2 id="surpriseTitle">¡Sorpresa!</h2>
     <div class="surprise-photo has-image" id="surprisePhoto">
-      <img id="surpriseImage" src="fotos/foto-sorpresa.jpg" alt="La foto sorpresa" style="display:block">
+      <img id="surpriseImage" src="foto-sorpresa.jpg" alt="La foto sorpresa" style="display:block">
       <div class="photo-placeholder"><div class="camera">📷</div><strong>Un recuerdo para ti</strong><span>Tu foto especial aparecerá aquí</span></div>
     </div>
 
@@ -216,7 +223,7 @@ document.querySelectorAll(".message").forEach(el => {
   el.addEventListener("input", () => safeSet(key, el.innerText));
 });
 const letterText = document.getElementById("letterText");
-letterText.value = safeGet("christmasLetter");
+letterText.value = safeGet("christmasLetter") || letterText.defaultValue;
 function abrirCarta(){document.getElementById("letterOverlay").classList.remove("hidden");}
 function cerrarCarta(){document.getElementById("letterOverlay").classList.add("hidden");}
 function guardarCarta(){safeSet("christmasLetter",letterText.value);cerrarCarta();}
