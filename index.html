@@ -96,6 +96,9 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
 @media(max-width:760px){.layout{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-card{min-height:125px}.panel{padding:17px}.wrap{padding-top:65px}}
 @media(max-width:460px){.messages{grid-template-columns:1fr}.message{min-height:95px}.gallery{grid-template-columns:1fr}.photo-card{min-height:135px}.wrap{width:calc(100% - 22px)}.panel{border-radius:17px}.surprise-card{padding:27px 17px 20px}.surprise-photo{height:205px}.surprise-message{font-size:19px}}
 .photo-card{aspect-ratio:4/3}
+  .player{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 18px 10px 10px;border-radius:999px;background:#0b201bcc;border:1px solid #e8c77966;font:12px Arial,sans-serif}
+#playBtn{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);color:#382b19;font-size:18px;cursor:pointer;box-shadow:0 0 16px #e8c77966}
+#barra{flex:1;min-width:0;accent-color:var(--gold);cursor:pointer}
 </style>
 </head>
 <body>
@@ -162,16 +165,19 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
   <section class="panel music-panel">
     <div class="panel-head">
       <h2 class="panel-title">♫ La canción de esta Navidad</h2>
-      <span class="panel-note">Tu música favorita</span>
+      <span class="panel-note">Una cancion inolvidable</span>
     </div>
     <div class="music-row">
-      <div class="music-icon">♫</div>
+      <img src="portada.jpg" alt="Portada de la canción" style="width:64px;height:64px;object-fit:cover;border-radius:14px">
       <div class="music-info"><strong id="musicTitle">Una canción especial</strong><small>Reproduce la canción cuando quieras escucharla</small></div>
     </div>
-    <audio id="audioPlayer" controls style="display:block">
-      <source src="cancion.mp3" type="audio/mpeg">
-      Tu navegador no puede reproducir este audio.
-    </audio>
+    <audio id="audioPlayer" preload="metadata" src="musica/cancion.mp3"></audio>
+<div class="player">
+  <button id="playBtn" type="button" aria-label="Reproducir">▶</button>
+  <span id="tActual">0:00</span>
+  <input type="range" id="barra" value="0" min="0" max="100" step="0.1" aria-label="Avance de la canción">
+  <span id="tTotal">0:00</span>
+</div>
   </section>
 
   <footer>HECHO CON CARIÑO · QUE LA MAGIA DE LA NAVIDAD TE ACOMPAÑE ✨</footer>
@@ -183,15 +189,17 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
     <button class="close-x" onclick="cerrarCarta()" aria-label="Cerrar carta">×</button>
     <h2 id="letterTitle">💌 Una carta para ti</h2>
     <p style="line-height:1.5">Una pequeña carta para ti.</p>
-    <textarea id="letterText">Mi querida Pollito:
+    <textarea id="letterText">Querida pollito:
 
-En esta Navidad quiero decirte lo especial que eres para mí.
-Gracias por cada momento, cada risa y cada recuerdo que hemos compartido.
+Hoy te escribo una pequeña carta y, claro, como ya viste, también te hice una página. Quizás no te gusten algunas de las fotos, pero siento que son algunos recuerdos que pasamos y cada uno tiene sus emociones, pensamientos y sentimientos; en resumen, muchas cositas en una sola foto.
 
-Deseo que tengas una Navidad muy bonita y que sigamos sumando recuerdos juntos.
+Hoy, ya que es Navidad, quería hacerte un regalo. No es mucho, no es algo que digas "madre mía" jsjsjsjs, pero lo hice para ti, y en verdad espero y deseo que te guste. Si recuerdas, viste primero a Wolf Chan modo navideño; es súper lindo, uno de los personajes y artistas que más me hacen recordar a ti. Claro, hay muchos más como Humbe, BTS o Stray Kids; cada grupo o artista solo conecta contigo, es decir, sé quién me enseñó de ellos y sé cómo ellos te ayudaron, y eso es lo más bonito.
 
-Con mucho cariño,
-Jhonny</textarea>
+Te agradezco cada momento en que me ayudaste, en cada momento en que supiste entenderme en mi desorden, en mis errores y confusiones. Sé que nadie lo haría como tú. Te tengo un gran aprecio y en verdad solo deseo seguir a tu lado. Como dije, estaré para ti en cada momento, malo o bueno, pero lo estaré. Así que hoy te deseo una FELIZ NAVIDAD a la personita que más impacto tuvo en mi vida. Te deseo siempre lo mejor y siempre, siempre diré: "Come toda tu comida y toma agüita".
+
+Te quiero mucho, Jhonatan.
+
+ATT: No comas mucho esta Navidad, luego despiertas como si te hubieras caído :D</textarea>
     <div class="modal-actions">
       <button class="btn btn-glass" style="background:#ead7b7;color:#533b2a" onclick="cerrarCarta()">Cerrar</button>
     </div>
@@ -264,6 +272,21 @@ for(let i=0;i<34;i++){
   if (!texto) { alert("Primero escribe tu mensajito en el último cuadro 💌"); return; }
   window.open("https://wa.me/51929107172?text=" + encodeURIComponent(texto), "_blank");
 }
+  const audio = document.getElementById("audioPlayer");
+const playBtn = document.getElementById("playBtn");
+const barra = document.getElementById("barra");
+const formato = s => Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0");
+function ponerTotal(){ if (audio.duration) document.getElementById("tTotal").textContent = formato(audio.duration); }
+audio.addEventListener("loadedmetadata", ponerTotal);
+ponerTotal();
+playBtn.onclick = () => audio.paused ? audio.play() : audio.pause();
+audio.onplay = () => playBtn.textContent = "❚❚";
+audio.onpause = () => playBtn.textContent = "▶";
+audio.ontimeupdate = () => {
+  barra.value = (audio.currentTime / audio.duration) * 100 || 0;
+  document.getElementById("tActual").textContent = formato(audio.currentTime);
+};
+barra.oninput = () => { if (audio.duration) audio.currentTime = barra.value / 100 * audio.duration; };
 </script>
 </body>
 </html>
