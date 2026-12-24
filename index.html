@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad especial 🎄</title>
+<style>
+:root{
+  --pine:#102b25;--pine2:#183c32;--cream:#fff8eb;--gold:#e8c779;
+  --red:#b83b45;--red-dark:#842a34;--ink:#3c2924;--muted:#d9e4db;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 12% 10%,rgba(232,199,121,.13),transparent 22%),
+    radial-gradient(circle at 88% 20%,rgba(184,59,69,.13),transparent 25%),
+    linear-gradient(145deg,#071713,#102b25 48%,#091a17);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;z-index:0;
+  background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#e8c779 1px,transparent 1.5px);
+  background-size:47px 47px,83px 83px;background-position:0 0,23px 31px;
+}
+.lights{position:absolute;top:0;left:0;width:100%;height:54px;display:flex;justify-content:space-around;z-index:1;pointer-events:none}
+.lights:before{content:"";position:absolute;top:12px;left:-2%;width:104%;height:25px;border-top:2px solid #7d6945;border-radius:50%}
+.bulb{position:relative;margin-top:12px;width:10px;height:15px;border-radius:50% 50% 45% 45%;background:#f8d778;box-shadow:0 0 13px 4px rgba(248,215,120,.45);animation:twinkle 2.3s infinite alternate}
+.bulb:nth-child(3n){background:#e76d73;box-shadow:0 0 13px 4px rgba(231,109,115,.4);animation-delay:.7s}
+.bulb:nth-child(2n){animation-delay:1.1s}
+@keyframes twinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.13)}}
+.snow{position:fixed;top:-12px;color:#fff;opacity:.75;pointer-events:none;z-index:3;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:2;width:min(1120px,calc(100% - 32px));margin:auto;padding:70px 0 38px}
+header{text-align:center;margin-bottom:30px}
+.eyebrow{color:var(--gold);letter-spacing:.24em;text-transform:uppercase;font:600 11px Arial,sans-serif}
+h1{font-size:clamp(40px,7vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin:12px 0;color:#f7e7bf;text-shadow:0 5px 24px #0006}
+.subtitle{font-size:clamp(15px,2vw,19px);color:#d7e3d8;margin:0 auto;max-width:570px;line-height:1.6}
+.header-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid #ffffff2c;border-radius:999px;padding:11px 17px;font:600 13px Arial,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-gold{background:var(--gold);color:#382b19;border-color:var(--gold)}
+.btn-glass{background:#ffffff0b;color:var(--cream)}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid rgba(232,199,121,.32);border-radius:22px;padding:22px;box-shadow:0 18px 45px #0002;backdrop-filter:blur(8px)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.panel-title{margin:0;font-size:21px;font-weight:500;color:#f7e7bf}
+.panel-note{font:11px Arial,sans-serif;color:#b9c9be}
+.messages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.message{min-height:130px;background:var(--cream);color:var(--ink);border-radius:14px;padding:15px;border:1px solid #e8c779;box-shadow:inset 0 0 0 4px #fff9;position:relative;outline:none;transition:.2s}
+.message:focus{box-shadow:0 0 0 3px #e8c77955,inset 0 0 0 4px #fff9}
+.message:empty:before{content:attr(data-placeholder);color:#9d8c79;font-style:italic}
+.message:after{content:"✦";position:absolute;right:12px;bottom:8px;color:#c49b4f;font-size:13px;pointer-events:none}
+.gallery{display:grid;grid-template-columns:1fr;gap:12px}
+.photo-card{position:relative;overflow:hidden;border-radius:15px;border:1px dashed #e8c7798a;background:#0b201b;min-height:145px;display:flex;align-items:center;justify-content:center;text-align:center}
+.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo-card .photo-prompt{position:relative;z-index:1;padding:18px;color:#d9e4db}
+.photo-card .photo-prompt strong{display:block;color:#f7e7bf;font-size:16px;margin:7px 0}
+.photo-card .photo-prompt span{font:11px Arial,sans-serif;opacity:.8}
+.photo-card input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2}
+.photo-card.has-image img{display:block}
+.photo-card.has-image .photo-prompt{display:none}
+.music-panel{margin-top:18px}
+.music-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.music-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e8c77920;color:var(--gold);font-size:22px}
+.music-info{flex:1;min-width:140px}
+.music-info strong{display:block;font-size:16px;font-weight:500}
+.music-info small{display:block;color:#c2d0c6;font:12px Arial,sans-serif;margin-top:4px}
+input[type=file]::file-selector-button{border:0;border-radius:999px;padding:9px 12px;background:var(--gold);color:#2b2418;font-weight:bold;cursor:pointer}
+#audioPlayer{width:100%;margin-top:15px;display:none;accent-color:var(--gold)}
+footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24px;letter-spacing:.04em}
+.letter-overlay,.surprise-overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,10,8,.82);backdrop-filter:blur(8px)}
+.hidden{display:none!important}
+.letter-card,.surprise-card{position:relative;width:min(480px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#fffaf0,#f7e8ce);color:var(--ink);border:1px solid #e5c477;border-radius:24px;padding:27px;box-shadow:0 24px 90px #0008}
+.letter-card h2,.surprise-card h2{margin:0 38px 15px 0;color:var(--red);font-size:29px;font-weight:500}
+.close-x{position:absolute;right:14px;top:14px;width:35px;height:35px;border:0;border-radius:50%;background:#f0ddbc;color:var(--red-dark);font-size:23px;cursor:pointer}
+.letter-card textarea{width:100%;min-height:230px;resize:vertical;border:1px solid #dfc89e;border-radius:13px;background:#fffdf8;padding:15px;font:16px/1.6 Georgia,serif;color:var(--ink);outline-color:#d5ad60}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:14px;flex-wrap:wrap}
+.surprise-card{width:min(520px,100%);text-align:center;padding:29px 25px 25px;border:4px solid #e6c778;outline:1px solid #fff4de;outline-offset:-10px}
+.surprise-ribbon{font-size:42px;line-height:1}
+.surprise-card h2{margin:10px 30px 15px;font-size:clamp(28px,6vw,39px);text-shadow:1px 2px #f4dba7}
+.surprise-photo{position:relative;width:min(310px,100%);height:235px;margin:0 auto 18px;padding:7px;border:2px solid #d8b36c;border-radius:17px;background:#fffdf7;box-shadow:0 8px 20px #68451b18;overflow:hidden}
+.surprise-photo img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:none}
+.surprise-photo.has-image img{display:block}
+.surprise-photo.has-image .photo-placeholder{display:none}
+.photo-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#9c8052}
+.photo-placeholder .camera{font-size:40px}
+.photo-placeholder span{font:12px Arial,sans-serif}
+.photo-picker{display:inline-block;margin:-7px auto 16px;padding:8px 14px;border-radius:999px;background:#efe0c2;color:#6b4a2d;font:600 12px Arial,sans-serif;cursor:pointer}
+.photo-picker input{display:none}
+.surprise-message{font-size:21px;line-height:1.55;margin:0 0 8px}
+.surprise-message strong{color:var(--red)}
+.surprise-hearts{font-size:22px;margin:10px}
+.surprise-close{background:var(--red);color:white;border-color:var(--red);padding:12px 24px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-card{min-height:125px}.panel{padding:17px}.wrap{padding-top:65px}}
+@media(max-width:460px){.messages{grid-template-columns:1fr}.message{min-height:95px}.gallery{grid-template-columns:1fr}.photo-card{min-height:135px}.wrap{width:calc(100% - 22px)}.panel{border-radius:17px}.surprise-card{padding:27px 17px 20px}.surprise-photo{height:205px}.surprise-message{font-size:19px}}
+.photo-card{aspect-ratio:4/3}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true">
+  <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+</div>
+<div id="snowLayer" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Una temporada para recordar</div>
+    <h1>Navidad <span style="color:var(--gold)">especial</span></h1>
+    <p class="subtitle">Pequeños detalles, recuerdos bonitos y mucho cariño para hacer esta Navidad inolvidable. ✨</p>
+    <div class="header-actions">
+      <button class="btn btn-gold" onclick="abrirSorpresa()">🎁 Ver sorpresa</button>
+      <button class="btn btn-glass" onclick="abrirCarta()">💌 Leer la carta</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">🎄 Pequeños mensajes</h2>
+        <span class="panel-note">Toca un cuadro para escribir</span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="message" contenteditable="true" data-key="msg1" data-placeholder="Un mensajito bonito..."></div>
+        <div class="message" contenteditable="true" data-key="msg2" data-placeholder="Un recuerdo especial..."></div>
+        <div class="message" contenteditable="true" data-key="msg3" data-placeholder="Algo que quieras decir..."></div>
+        <div class="message" contenteditable="true" data-key="msg4" data-placeholder="Un deseo para Navidad..."></div>
+        <div class="message" contenteditable="true" data-key="msg5" data-placeholder="Una razón para sonreír..."></div>
+        <div class="message" contenteditable="true" data-key="msg6" data-placeholder="Un último detalle..."></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">📷 Nuestros recuerdos</h2>
+        <span class="panel-note">Añade tus fotos</span>
+      </div>
+      <div class="gallery">
+        <div class="photo-card has-image">
+          <img src="fotos/foto1.jpg" alt="Recuerdo uno">
+          <div class="photo-prompt">✧<strong>Recuerdo uno</strong><span>Añade fotos/foto1.jpg</span></div>
+        </div>
+        <div class="photo-card has-image">
+          <img src="fotos/foto2.jpg" alt="Recuerdo dos">
+          <div class="photo-prompt">✧<strong>Recuerdo dos</strong><span>Añade fotos/foto2.jpg</span></div>
+        </div>
+        <div class="photo-card has-image">
+          <img src="fotos/foto3.jpg" alt="Recuerdo tres">
+          <div class="photo-prompt">✧<strong>Recuerdo tres</strong><span>Añade fotos/foto3.jpg</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel music-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">♫ La canción de esta Navidad</h2>
+      <span class="panel-note">Tu música favorita</span>
+    </div>
+    <div class="music-row">
+      <div class="music-icon">♫</div>
+      <div class="music-info"><strong id="musicTitle">Una canción especial</strong><small>Reproduce la canción cuando quieras escucharla</small></div>
+    </div>
+    <audio id="audioPlayer" controls style="display:block">
+      <source src="musica/cancion.mp3" type="audio/mpeg">
+      Tu navegador no puede reproducir este audio.
+    </audio>
+  </section>
+
+  <footer>HECHO CON CARIÑO · QUE LA MAGIA DE LA NAVIDAD TE ACOMPAÑE ✨</footer>
+</main>
+
+<!-- Ventana de la carta -->
+<div class="letter-overlay hidden" id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <div class="letter-card">
+    <button class="close-x" onclick="cerrarCarta()" aria-label="Cerrar carta">×</button>
+    <h2 id="letterTitle">💌 Una carta para ti</h2>
+    <p style="line-height:1.5">Escribe aquí tus palabras especiales. Puedes guardar el texto en este navegador.</p>
+    <textarea id="letterText" placeholder="Mi querida Pollito...&#10;&#10;Quiero decirte que..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-glass" style="background:#ead7b7;color:#533b2a" onclick="cerrarCarta()">Cerrar</button>
+      <button class="btn btn-gold" onclick="guardarCarta()">Guardar carta</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ventana emergente de sorpresa -->
+<div class="surprise-overlay" id="surpriseOverlay" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+  <div class="surprise-card">
+    <button class="close-x" onclick="cerrarSorpresa()" aria-label="Cerrar sorpresa">×</button>
+    <div class="surprise-ribbon">🎀</div>
+    <h2 id="surpriseTitle">¡Sorpresa!</h2>
+    <div class="surprise-photo has-image" id="surprisePhoto">
+      <img id="surpriseImage" src="fotos/foto-sorpresa.jpg" alt="La foto sorpresa" style="display:block">
+      <div class="photo-placeholder"><div class="camera">📷</div><strong>Un recuerdo para ti</strong><span>Tu foto especial aparecerá aquí</span></div>
+    </div>
+
+    <p class="surprise-message">De parte de <strong>Jhonny</strong><br>para mi querida <strong>Pollito 🐤</strong></p>
+    <div class="surprise-hearts">❤️ ✨ ❤️</div>
+    <button class="btn surprise-close" onclick="cerrarSorpresa()">Cerrar con cariño 💝</button>
+  </div>
+</div>
+
+<script>
+function safeGet(key, fallback="") {
+  try { return localStorage.getItem(key) ?? fallback; } catch(e) { return fallback; }
+}
+function safeSet(key, value) {
+  try { localStorage.setItem(key, value); } catch(e) {}
+}
+document.querySelectorAll(".message").forEach(el => {
+  const key = el.dataset.key;
+  const saved = safeGet(key);
+  if (saved) el.textContent = saved;
+  el.addEventListener("input", () => safeSet(key, el.innerText));
+});
+const letterText = document.getElementById("letterText");
+letterText.value = safeGet("christmasLetter");
+function abrirCarta(){document.getElementById("letterOverlay").classList.remove("hidden");}
+function cerrarCarta(){document.getElementById("letterOverlay").classList.add("hidden");}
+function guardarCarta(){safeSet("christmasLetter",letterText.value);cerrarCarta();}
+function abrirSorpresa(){document.getElementById("surpriseOverlay").classList.remove("hidden");}
+function cerrarSorpresa(){document.getElementById("surpriseOverlay").classList.add("hidden");}
+document.getElementById("letterOverlay").addEventListener("click",e=>{if(e.target.id==="letterOverlay")cerrarCarta();});
+document.getElementById("surpriseOverlay").addEventListener("click",e=>{if(e.target.id==="surpriseOverlay")cerrarSorpresa();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarCarta();cerrarSorpresa();}});
+function showImage(input, img, card){
+  const file=input.files && input.files[0]; if(!file)return;
+  if(!file.type.startsWith("image/"))return;
+  const reader=new FileReader();
+  reader.onload=()=>{img.src=reader.result;card.classList.add("has-image");};
+  reader.readAsDataURL(file);
+}
+// Las fotos y la música se cargan desde las carpetas del repositorio.
+document.getElementById("surpriseImage").addEventListener("error", function () {
+  document.getElementById("surprisePhoto").classList.remove("has-image");
+});
+document.querySelectorAll(".photo-card img").forEach(img => {
+  img.addEventListener("error", () => img.closest(".photo-card").classList.remove("has-image"));
+});
+const snowLayer=document.getElementById("snowLayer");
+for(let i=0;i<34;i++){
+  const flake=document.createElement("span");flake.className="snow";flake.textContent=["❄","✦","·"][i%3];
+  flake.style.left=Math.random()*100+"%";flake.style.animationDuration=(8+Math.random()*13)+"s";
+  flake.style.animationDelay=(-Math.random()*18)+"s";flake.style.fontSize=(8+Math.random()*13)+"px";
+  snowLayer.appendChild(flake);
+}
+</script>
+</body>
+</html>
