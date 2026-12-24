@@ -121,14 +121,20 @@ footer{text-align:center;color:#aebfb3;font:11px Arial,sans-serif;margin-top:24p
         <h2 class="panel-title">🎄 Pequeños mensajes</h2>
         <span class="panel-note">.......</span>
       </div>
+      <button class="btn btn-gold" style="margin-bottom:14px" onclick="enviarMensajes()">📩 Enviar mi mensaje a Jhonny</button>
       <div class="messages" id="messages">
-        <div class="message" contenteditable="true" data-key="msg1" data-placeholder="Un mensajito bonito..."></div>
-        <div class="message" contenteditable="true" data-key="msg2" data-placeholder="Un recuerdo especial..."></div>
-        <div class="message" contenteditable="true" data-key="msg3" data-placeholder="Algo que quieras decir..."></div>
-        <div class="message" contenteditable="true" data-key="msg4" data-placeholder="Un deseo para Navidad..."></div>
-        <div class="message" contenteditable="true" data-key="msg5" data-placeholder="Una razón para sonreír..."></div>
-        <div class="message" contenteditable="true" data-key="msg6" data-placeholder="Un último detalle..."></div>
-      </div>
+  <div class="message">No es mucho esto, pero lo hago con cariño. Nunca dejes que alguien te quite la felicidad. Eres una chica inteligente y muy capaz de lograr tus metas, así que sigue así. Te quiero.</div>
+
+  <div class="message">Aunque estemos lejos en estas festividades, siempre nos tenemos el uno al otro, y en esta Navidad no será la excepción. Adoro cada recuerdo nuevo.</div>
+
+  <div class="message">Te quiero decir esta Navidad que siempre estaré para ti y, aunque lo repita muchas veces, siempre será así. Tienes mi confianza y, a la vez, tienes mi respeto y gratitud por tantos años y recuerdos vividos. Espero te guste cada parte de esta página.</div>
+
+  <div class="message">Hoy te deseo lo mejor, que la pases súper bonito con tu familia y que, sobre todo, te den regalos jssjsjsjsj. Cuídate siempre y come súper duper rico. Eres la mejor.</div>
+
+  <div class="message">Cuando sonríes, el mundo se vuelve más ligero. Una sonrisa tuya arregla muchas cosas. Sonríe y nunca dejes que alguien te lo quite; es lo más hermoso que tienes, no lo dudes.</div>
+
+  <div class="message" contenteditable="true" data-key="msg6" data-placeholder="Escribe aquí tu mensaje, Pollito... 🐤"></div>
+</div>
     </section>
 
     <section class="panel">
@@ -252,6 +258,11 @@ for(let i=0;i<34;i++){
   flake.style.left=Math.random()*100+"%";flake.style.animationDuration=(8+Math.random()*13)+"s";
   flake.style.animationDelay=(-Math.random()*18)+"s";flake.style.fontSize=(8+Math.random()*13)+"px";
   snowLayer.appendChild(flake);
+}
+  function enviarMensajes(){
+  const texto = document.querySelector('[data-key="msg6"]').innerText.trim();
+  if (!texto) { alert("Primero escribe tu mensajito en el último cuadro 💌"); return; }
+  window.open("https://wa.me/51929107172?text=" + encodeURIComponent(texto), "_blank");
 }
 </script>
 </body>
